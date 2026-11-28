@@ -32,7 +32,7 @@ router.get('/add', async(req, res, next) => {
 });
 
 //create new report item in database
-router.post('/reports/add', async(req, res, next) => {
+router.post('/add', async(req, res, next) => {
     try{
         let newReport = Report({
             "road": req.body.road,
