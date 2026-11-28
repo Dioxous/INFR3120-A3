@@ -52,4 +52,20 @@ router.post('/add', async(req, res, next) => {
     }
 });
 
+//get edit page
+router.get('/edit/:id', async(req, res, next) => {
+    try{
+        const id = req.params.id;
+        const editReport = await Report.findById(id);
+        res.render('reports/edit', {
+            title: 'Edit',
+            Report: editReport
+        });
+    }
+    catch(err){
+        console.error(err);
+        next(err);
+    }
+})
+
 module.exports = router;
