@@ -16,6 +16,7 @@
           <th class="text-center col-2">Impact</th>
           <th class="text-center col-4">Description</th>
           <th class="text-center col-2">Status</th>
+          <th class="text-center col-2">Actions</th>
         </tr>
         <% for(let count = 0; count < allReports.length; count++){ %>
             <tr>
@@ -24,6 +25,10 @@
               <td class="text-center col-2"><%= allReports[count].impact %></td>
               <td class="text-center col-4"><%= allReports[count].description %></td>
               <td class="text-center col-4"><%= allReports[count].status %></td>
+              <td class="text-center col-2">
+                <a href="/reports/edit/<%= allReports[count]._id %>" class="btn btn-primary btn-sm">Edit</a>
+                <a href="/reports/delete/<%= allReports[count]._id %>" class="btn btn-danger btn-sm">Delete</a>
+              </td>
             </tr>
         <% } %>
       </table>
