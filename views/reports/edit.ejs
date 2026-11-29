@@ -20,6 +20,7 @@
           <div class="col-md-2">
             <label for="inputImpact" class="form-label">Impact</label>
             <select class="form-select" id="inputImpact" name="impact" required>
+              <!--If statements used to select the correct option based on Report's data-->
               <% if(Report.impact == 'High'){ %>
                 <option selected> High</option>
               <option>Medium</option>
