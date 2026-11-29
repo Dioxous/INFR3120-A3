@@ -66,6 +66,29 @@ router.get('/edit/:id', async(req, res, next) => {
         console.error(err);
         next(err);
     }
-})
+});
+
+//update edited item
+router.post('/edit/:id', async(req, res, next) => {
+    try{
+        let id = req.params.id;
+        let updatedReport = Report({
+            "_id": id,
+            "road": req.body.road,
+            "type": req.body.type,
+            "impact": req.body.impact,
+            "description": req.body.description,
+            "status": req.body.status
+        });
+
+        Report.findByIdAndUpdate(id, updatedReport).then(() => {res.redirect('/reports')});
+    }
+    catch(err){
+        console.error(err);
+        res.render('error', {
+            title: 'Error'
+        });
+    }
+});
 
 module.exports = router;
