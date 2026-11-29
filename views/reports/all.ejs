@@ -3,30 +3,32 @@
 <main>
     <main class="container py-4">
   <div class="row">
-    <h1 class="text-center">Traffic Reports</h1>
+    <h1 class="text-center mb-3">Traffic Reports</h1>
     <div class="text-center">
       <a type="button" href="/reports/add" class="btn btn-outline-light">Make a Traffic Report</a>
     </div>
     <div class="col-md-10 mx-auto">
-      <table class="table table-bordered table-striped table-hover">
+      <table class="table table-dark table-striped table-hover">
         <br>
         <tr>
-          <th class="text-center col-2">Road</th>
+          <th class="text-center col-3">Road</th>
           <th class="text-center col-2">Type</th>
-          <th class="text-center col-2">Impact</th>
+          <th class="text-center col-1">Impact</th>
           <th class="text-center col-4">Description</th>
-          <th class="text-center col-2">Status</th>
-          <th class="text-center col-2">Actions</th>
+          <th class="text-center col-1">Status</th>
+          <th colspan="2" class="text-center col-2">Actions</th>
         </tr>
         <% for(let count = 0; count < allReports.length; count++){ %>
             <tr>
-              <td class="text-center col-2"><%= allReports[count].road %></td>
+              <td class="text-center col-3"><%= allReports[count].road %></td>
               <td class="text-center col-2"><%= allReports[count].type %></td>
-              <td class="text-center col-2"><%= allReports[count].impact %></td>
+              <td class="text-center col-1"><%= allReports[count].impact %></td>
               <td class="text-center col-4"><%= allReports[count].description %></td>
-              <td class="text-center col-4"><%= allReports[count].status %></td>
-              <td class="text-center col-2">
+              <td class="text-center col-1"><%= allReports[count].status %></td>
+              <td class="text-center col-1">
                 <a href="/reports/edit/<%= allReports[count]._id %>" class="btn btn-primary btn-sm">Edit</a>
+              </td>
+               <td class="text-center col-1">
                 <a href="/reports/delete/<%= allReports[count]._id %>" class="btn btn-danger btn-sm">Delete</a>
               </td>
             </tr>
