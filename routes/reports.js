@@ -14,7 +14,11 @@ router.get('/', async(req, res, next) => {
     }
     catch(err){
         console.error(err);
-        res.render('error', {title: 'Error'});
+        res.render('error', {
+            message: err.message,
+            error: 'Error on server',
+            title: 'Error'
+        });
     }
 });
 
@@ -27,7 +31,11 @@ router.get('/add', async(req, res, next) => {
     }
     catch(err){
         console.error(err);
-        res.render('error', {title: 'Error'});
+        res.render('error', {
+            message: err.message,
+            error: 'Error on server',
+            title: 'Error'
+        });
     }
 });
 
@@ -47,6 +55,8 @@ router.post('/add', async(req, res, next) => {
     catch(err){
         console.error(err);
         res.render('error', {
+            message: err.message,
+            error: 'Error on server',
             title: 'Error'
         });
     }
@@ -64,7 +74,11 @@ router.get('/edit/:id', async(req, res, next) => {
     }
     catch(err){
         console.error(err);
-        next(err);
+        res.render('error', {
+            message: err.message,
+            error: 'Error on server',
+            title: 'Error'
+        });
     }
 });
 
@@ -86,9 +100,27 @@ router.post('/edit/:id', async(req, res, next) => {
     catch(err){
         console.error(err);
         res.render('error', {
+            message: err.message,
+            error: 'Error on server',
             title: 'Error'
         });
     }
 });
+
+//delete item
+router.get('/delete/:id', async(req, res, next) => {
+    try{
+        let id = req.params.id;
+        Report.deleteOne({_id:id}).then(() => {res.redirect('/reports')});
+    }
+    catch(err){
+        console.error(err);
+        res.render('error', {
+            message: err.message,
+            error: 'Error on server',
+            title: 'Error'
+        });
+    }
+})
 
 module.exports = router;
